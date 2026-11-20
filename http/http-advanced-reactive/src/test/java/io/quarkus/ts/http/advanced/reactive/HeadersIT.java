@@ -16,6 +16,7 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.List;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
@@ -129,7 +130,8 @@ public class HeadersIT {
 
     @Test
     @Tag("https://github.com/quarkusio/quarkus/discussions/42636")
-    public void testHttp10WithoutHostHeader() throws InterruptedException, IOException {
+    @Disabled("https://github.com/quarkusio/quarkus/issues/58546")
+    public void testHttp10WithoutHostHeader() throws IOException {
         // We can't use java client as it's always adding `\r\n` to the host header.
         URILike uri = app.getURI();
         StringBuilder response = new StringBuilder();
